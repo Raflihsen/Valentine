@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #ffd6e8, #ffc2d9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* CARD */
+#main {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* GIF */
+.gif-box {
+    max-width: 200px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.gif-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+/* TEXT */
+h1 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* BUTTONS */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* jarak tombol YES & NO */
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+    min-width: 110px;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.12);
+}
+
+#noBtn {
+    background: #e9ecef;
+    color: #333;
+}
+
+/* PESAN NO */
+#noMessage {
+    font-size: 14px;
+    color: #222;
+    min-height: 18px;
+    transition: opacity 0.3s ease;
+}
+
+/* HP MODE */
+@media (max-width: 480px) {
+    .buttons {
+        flex-direction: column;
+    }
+    button {
+        width: 100%;
+    }
+    .gif-box {
+        max-width: 140px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="main">
+
+    <!-- GIF AWAL (Tenor) -->
+    <div id="gifBox" class="gif-box">
+        <div class="tenor-gif-embed"
+             data-postid="10586631440146974859"
+             data-share-method="host"
+             data-width="100%">
+        </div>
+    </div>
+
+    <h1 id="titleText">Will you be my Valentine? 💕</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <p id="noMessage"></p>
+
+</div>
+
+<script async src="https://tenor.com/embed.js"></script>
+
+<script>
+// PRELOAD GIF YES biar halus
+const preloadYesGif = new Image();
+preloadYesGif.src = "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExOXpwbXN4NWVocnRteW80MnBkbHhsYnhuaW4xOGw3dzYyazUyMTlodCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/U4klZOmm9XSBebseDp/giphy.gif";
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const noMessage = document.getElementById("noMessage");
+const gifBox = document.getElementById("gifBox");
+const titleText = document.getElementById("titleText");
+const buttons = document.querySelector(".buttons");
+
+const noData = [
+    { btn: "No", msg: "😐" },
+    { btn: "Are you sure?", msg: "Think again..." },
+    { btn: "Really sure?", msg: "This hurts 😭" },
+    { btn: "Yes Pleasee 💖", msg: "My heart is breaking 💔" },
+    { btn: "Please 🥺", msg: "Just tap yes already 💕" }
+];
+
+let clickCount = 0;
+let yesScale = 1;
+
+noBtn.addEventListener("click", () => {
+    if (clickCount < noData.length - 1) clickCount++;
+
+    noBtn.innerText = noData[clickCount].btn;
+    noMessage.style.opacity = "0";
+
+    setTimeout(() => {
+        noMessage.innerText = noData[clickCount].msg;
+        noMessage.style.opacity = "0.9";
+    }, 150);
+
+    // YES membesar pelan & tetap di card
+    yesScale += 0.6;
+    yesBtn.style.transform = `scale(${yesScale})`;
+});
+
+yesBtn.addEventListener("click", () => {
+    buttons.style.display = "none";
+    noMessage.style.display = "none";
+
+    titleText.innerHTML = "💖 YAYYYY 💖<br>Happy Valentine 🥰";
+
+    // GANTI GIF YES (GIF Giphy yang kamu mau)
+    gifBox.innerHTML = `
+        <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExOXpwbXN4NWVocnRteW80MnBkbHhsYnhuaW4xOGw3dzYyazUyMTlodCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/U4klZOmm9XSBebseDp/giphy.gif"
+             alt="Happy Valentine">
+    `;
+});
+</script>
+
+</body>
+</html>
